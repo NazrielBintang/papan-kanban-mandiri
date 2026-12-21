@@ -20,6 +20,12 @@ Membangun aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas
 - Menampilkan badge warna prioritas (`Tinggi` merah, `Sedang` kuning, `Rendah` hijau).
 - Menampilkan pesan informatif jika daftar tugas pada filter tersebut kosong.
 
+### Iterasi 3: Pencarian Tugas (`Search Bar`)
+
+- Input teks pencarian judul tugas (`searchQuery`), pencocokan _case-insensitive_.
+- Berfungsi berdampingan dengan filter status (`Semua`, `Aktif`, `Selesai`).
+- Menampilkan pesan informatif jika tidak ada tugas yang cocok dengan kata kunci dan filter aktif.
+
 ## 3. Kontrak Struktur Data (WAJIB DIPATUHI AI & PENGEMBANG)
 
 State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut:
