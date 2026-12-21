@@ -18,6 +18,7 @@ function App() {
           },
         ];
   });
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     localStorage.setItem("kanban-mandiri-tasks", JSON.stringify(tasks));
@@ -51,8 +52,18 @@ function App() {
       </section>
       <section className="kartu">
         <h2>Daftar Tugas</h2>
+        <div className="baris" style={{ marginBottom: "12px" }}>
+          <input
+            className="input"
+            type="text"
+            placeholder="Cari judul tugas..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
         <TaskList
           tasks={tasks}
+          searchQuery={searchQuery}
           onToggleTask={handleToggleTask}
           onDeleteTask={handleDeleteTask}
         />

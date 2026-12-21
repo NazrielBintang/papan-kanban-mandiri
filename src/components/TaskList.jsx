@@ -1,13 +1,19 @@
 // src/components/TaskList.jsx
 import { useState } from "react";
 
-function TaskList({ tasks, onToggleTask, onDeleteTask }) {
+function TaskList({ tasks, searchQuery, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState("Semua");
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredTasks = tasks.filter((task) => {
-    if (filter === "Aktif") return !task.completed;
-    if (filter === "Selesai") return task.completed;
-    return true;
+    const matchFilter =
+      filter === "Aktif"
+        ? !task.completed
+        : filter === "Selesai"
+          ? task.completed
+          : true;
+    const matchSearch = task.title.toLowerCase().includes(normalizedQuery);
+    return matchFilter && matchSearch;
   });
 
   return (
@@ -26,7 +32,11 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
       </div>
 
       {filteredTasks.length === 0 ? (
-        <p className="kosong">Tidak ada tugas pada filter "{filter}".</p>
+        <p className="kosong">
+          {normalizedQuery
+            ? `Tidak ada tugas "${searchQuery}" pada filter "${filter}".`
+            : `Tidak ada tugas pada filter "${filter}".`}
+        </p>
       ) : (
         <ul className="daftar-tugas">
           {filteredTasks.map((task) => (
